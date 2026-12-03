@@ -1,4 +1,13 @@
-export default function Dashboard() {
+import Link from "next/link";
+import ProjectForm from "./project-form";
+import { listProjects } from "./projects";
+
+export const dynamic = "force-dynamic";
+
+export default async function Dashboard() {
+  const local = process.env.NODE_ENV === "development";
+  const projects = local ? await listProjects() : [];
+
   return (
     <main>
       <header><span className="mark" aria-hidden="true">a.</span> Alba Storage</header>
@@ -6,6 +15,12 @@ export default function Dashboard() {
         <p className="eyebrow">Dashboard</p>
         <h1>Penyimpanan aset</h1>
         <p className="intro">Layanan gambar dan video untuk website Adhitya Alba.</p>
+        {local && <div className="projects">
+          <ProjectForm />
+          {projects.length > 0
+            ? <ul>{projects.map(slug => <li key={slug}><Link href={`/dashboard/projects/${slug}`}><strong>{slug}</strong></Link><code>storage/{slug}/</code></li>)}</ul>
+            : <p className="empty">Belum ada project.</p>}
+        </div>}
         <dl>
           <div><dt>Format URL aset</dt><dd><code>img.adhityaalba.com/&#123;project&#125;/&#123;file&#125;</code></dd></div>
           <div><dt>Status aplikasi</dt><dd><a href="/api/health">Periksa API <span aria-hidden="true">↗</span></a></dd></div>

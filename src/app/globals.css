@@ -17,3 +17,52 @@ dl div { display: flex; gap: 1rem; justify-content: space-between; align-items: 
 dd { margin: 0; overflow-wrap: anywhere; }
 a { color: #145238; text-underline-offset: .24em; }
 @media (max-width: 38rem) { dl div { flex-direction: column; gap: .5rem; } }
+.projects { margin-top: 2.5rem; padding: 1.4rem; border: 1px solid #bac6b9; border-radius: .75rem; }
+.project-heading, .form-buttons, .projects li { display: flex; align-items: center; justify-content: space-between; gap: .7rem; flex-wrap: wrap; }
+.project-heading h2 { margin: 0; font-size: 1.4rem; }
+.projects button { font: inherit; padding: .65rem 1rem; border: 1px solid #194e3b; border-radius: .4rem; cursor: pointer; }
+.primary { color: white; background: #194e3b; }
+.primary:hover { background: #103e2d; }
+.secondary { color: #194e3b; background: transparent; }
+.projects button:disabled { opacity: .65; cursor: wait; }
+.project-form { display: grid; gap: .7rem; margin-top: 1rem; max-width: 34rem; }
+.project-form input { border: 1px solid #89998c; border-radius: .3rem; padding: .7rem; font: inherit; width: 100%; }
+.form-buttons { justify-content: flex-start; }
+.project-form [role=alert] { color: #962c1a; }
+.projects ul { list-style: none; padding: 0; }
+.projects li { padding: .85rem 0; border-top: 1px solid #bac6b9; overflow-wrap: anywhere; }
+.empty { color: #495f54; }
+.project-title { overflow-wrap: anywhere; }
+.new-secret { display: grid; gap: .75rem; margin-block: 1rem; padding: 1rem; background: #e6eee3; border-radius: .4rem; }
+.new-secret input { width: 100%; padding: .65rem; color: #172e27; background: white; border: 1px solid #89998c; font-family: monospace; }
+.api-guide { overflow-wrap: anywhere; }
+.api-guide p { line-height: 1.6; }
+.api-guide details { border-top: 1px solid #bac6b9; padding: .9rem 0; }
+.api-guide summary { cursor: pointer; font-weight: 650; }
+.api-guide summary code { display: inline-block; min-width: 4.5rem; color: #276045; }
+.api-guide pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #e7ebe2; padding: .85rem; border-radius: .3rem; line-height: 1.6; }
+.asset-panel h2 small, .asset-hint, .asset-panel li small { color: #495f54; }
+.asset-panel h2 small { font-size: 1rem; font-weight: 400; }
+.asset-hint { font-size: .9rem; }
+.export-link { display: inline-block; padding: .65rem 1rem; border: 1px solid #194e3b; border-radius: .4rem; text-decoration: none; }
+.export-link:hover { background: #e6eee3; }
+.asset-panel li a, .asset-panel li span { min-width: 0; overflow-wrap: anywhere; }
+.asset-panel [role=alert] { color: #962c1a; }
+.asset-panel .asset-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto 6rem; align-items: center; gap: 1rem; padding: .55rem 0; }
+.asset-list small, .asset-pagination { font-variant-numeric: tabular-nums; }
+.asset-list .copy-url { padding: .4rem .6rem; font-size: .85rem; }
+.asset-pagination, .asset-pagination div { display: flex; align-items: center; gap: .75rem; }
+.asset-pagination { flex-wrap: wrap; justify-content: space-between; border-top: 1px solid #bac6b9; padding-top: .85rem; }
+.asset-pagination a, .asset-pagination button { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; padding: 0; border: 1px solid #89998c; border-radius: .4rem; color: #194e3b; background: transparent; text-decoration: none; }
+.asset-pagination button:disabled { cursor: default; opacity: .4; }
+.manual-copy { display: grid; gap: .4rem; margin: 1rem 0; }
+.manual-copy input { padding: .5rem; width: 100%; }
+@media (max-width: 38rem) {
+  .asset-panel .asset-list li { grid-template-columns: minmax(0, 1fr) auto; gap: .3rem .7rem; }
+  .asset-list li small { grid-column: 1; grid-row: 2; }
+  .asset-list .copy-url { grid-column: 2; grid-row: 1 / 3; }
+}
+.asset-search { margin: 1rem 0; }
+.asset-search label { display: block; margin-bottom: .4rem; font-weight: 600; }
+.asset-search div { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; }
+.asset-search input { flex: 1 1 14rem; max-width: 28rem; min-width: 0; width: 100%; font: inherit; padding: .65rem .8rem; border: 1px solid #89998c; border-radius: .4rem; }
