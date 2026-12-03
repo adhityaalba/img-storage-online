@@ -1,0 +1,19 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: #172e27;
+  background: #f5f4ed;
+  font-family: "DM Sans", system-ui, sans-serif;
+}
+main { max-width: 70rem; margin: auto; padding: 1.5rem clamp(1.25rem, 6vw, 5rem); }
+header { display: flex; align-items: center; gap: .7rem; font-weight: 650; padding-bottom: 1.25rem; border-bottom: 1px solid #bac6b9; }
+.mark { background: #194e3b; color: #fff; padding: .3rem .65rem; border-radius: .35rem; font: bold 1.4rem Georgia, serif; }
+section { padding-block: clamp(3rem, 10vw, 8rem); }
+.eyebrow, dt { color: #495f54; font-family: "IBM Plex Mono", monospace; font-size: .85rem; }
+h1 { margin: .65rem 0; font: 500 clamp(2.6rem, 7vw, 5.4rem)/1.05 "Instrument Serif", Georgia, serif; letter-spacing: -.045em; }
+.intro { margin-top: 1rem; line-height: 1.55; }
+dl { margin-top: 3.5rem; }
+dl div { display: flex; gap: 1rem; justify-content: space-between; align-items: baseline; padding: 1.1rem 0; border-top: 1px solid #bac6b9; }
+dd { margin: 0; overflow-wrap: anywhere; }
+a { color: #145238; text-underline-offset: .24em; }
+@media (max-width: 38rem) { dl div { flex-direction: column; gap: .5rem; } }

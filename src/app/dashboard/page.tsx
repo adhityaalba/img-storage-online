@@ -1,0 +1,16 @@
+export default function Dashboard() {
+  return (
+    <main>
+      <header><span className="mark" aria-hidden="true">a.</span> Alba Storage</header>
+      <section>
+        <p className="eyebrow">Dashboard</p>
+        <h1>Penyimpanan aset</h1>
+        <p className="intro">Layanan gambar dan video untuk website Adhitya Alba.</p>
+        <dl>
+          <div><dt>Format URL aset</dt><dd><code>img.adhityaalba.com/&#123;project&#125;/&#123;file&#125;</code></dd></div>
+          <div><dt>Status aplikasi</dt><dd><a href="/api/health">Periksa API <span aria-hidden="true">↗</span></a></dd></div>
+        </dl>
+      </section>
+    </main>
+  );
+}
