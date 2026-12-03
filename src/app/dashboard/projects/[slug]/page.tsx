@@ -1,3 +1,5 @@
+import { requireAdmin } from "../../../../lib/admin";
+import { prepareDashboard } from "../../../../lib/dashboard-setup";
 import AssetPanel from "./asset-panel";
 import { readProjectEntries } from "../../../../lib/project-files";
 import ApiGuide from "./api-guide";
@@ -15,7 +17,8 @@ export default async function ProjectPage({ params, searchParams }: {
   params: Promise<{ slug: string }>;
   searchParams: Promise<{ page?: string | string[]; q?: string | string[] }>;
 }) {
-  if (process.env.NODE_ENV !== "development") notFound();
+  await requireAdmin();
+  await prepareDashboard();
   const { slug } = await params;
   const id = await findProject(slug);
   if (!id) notFound();

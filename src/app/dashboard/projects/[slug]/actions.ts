@@ -1,20 +1,21 @@
 "use server";
 
+import { requireAdmin } from "../../../../lib/admin";
 import type { ResultSetHeader } from "mysql2";
 import { revalidatePath } from "next/cache";
 import { db } from "../../../../lib/db";
 import { issueKey, readKeyCopy, storeOriginal } from "../../../../lib/api-keys";
 import { findProject } from "../../projects";
 
-async function localProject(slug: string) {
-  if (process.env.NODE_ENV !== "development") throw new Error("Pengelolaan tersedia di server development lokal.");
+async function adminProject(slug: string) {
+  await requireAdmin();
   const projectId = await findProject(slug);
   if (!projectId) throw new Error("Project tidak ditemukan.");
   return projectId;
 }
 
 export async function newKey(slug: string, name: string) {
-  const projectId = await localProject(slug);
+  const projectId = await adminProject(slug);
   const label = name.trim();
   if (!label || label.length > 80) return { error: "Isi nama API key sepanjang 1–80 karakter." };
   const key = await issueKey(projectId, label);
@@ -23,7 +24,7 @@ export async function newKey(slug: string, name: string) {
 }
 
 export async function changeKey(slug: string, id: number, operation: "delete" | "revoke") {
-  const projectId = await localProject(slug);
+  const projectId = await adminProject(slug);
   if (operation !== "delete" && operation !== "revoke") return false;
   const sql = operation === "revoke"
     ? "UPDATE project_api_keys SET revoked_at = CURRENT_TIMESTAMP WHERE id = ? AND project_id = ? AND revoked_at IS NULL"
@@ -34,9 +35,9 @@ export async function changeKey(slug: string, id: number, operation: "delete" | 
 }
 
 export async function copyKey(slug: string, id: number) {
-  return readKeyCopy(await localProject(slug), id);
+  return readKeyCopy(await adminProject(slug), id);
 }
 
 export async function restoreCopy(slug: string, id: number, original: string) {
-  return storeOriginal(await localProject(slug), id, original);
+  return storeOriginal(await adminProject(slug), id, original);
 }

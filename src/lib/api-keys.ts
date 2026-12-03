@@ -21,7 +21,7 @@ export async function issueKey(projectId: number, label: string) {
   const prefix = "alba_" + randomBytes(4).toString("hex");
   const secret = prefix + "_" + randomBytes(32).toString("base64url");
   const hash = digest(secret);
-  const sealed = sealKey(secret, hash);
+  const sealed = await sealKey(secret, hash);
   const connection = await db().getConnection();
   try {
     await connection.beginTransaction();
@@ -63,7 +63,7 @@ export async function storeOriginal(projectId: number, id: number, secret: strin
   const [result] = await db().execute<ResultSetHeader>(
     `INSERT INTO project_api_key_copies (key_id, sealed)
      SELECT id, ? FROM project_api_keys WHERE project_id = ? AND id = ? AND secret_hash = ? AND revoked_at IS NULL
-     ON DUPLICATE KEY UPDATE key_id = project_api_key_copies.key_id`, [sealKey(secret, hash), projectId, id, hash],
+     ON DUPLICATE KEY UPDATE key_id = project_api_key_copies.key_id`, [await sealKey(secret, hash), projectId, id, hash],
   );
   return result.affectedRows > 0;
 }

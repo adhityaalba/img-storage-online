@@ -66,3 +66,6 @@ a { color: #145238; text-underline-offset: .24em; }
 .asset-search label { display: block; margin-bottom: .4rem; font-weight: 600; }
 .asset-search div { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; }
 .asset-search input { flex: 1 1 14rem; max-width: 28rem; min-width: 0; width: 100%; font: inherit; padding: .65rem .8rem; border: 1px solid #89998c; border-radius: .4rem; }
+
+.admin-logout { margin-left: auto; }
+.admin-logout button { padding: .45rem .85rem; border: 1px solid #89998c; border-radius: .4rem; background: transparent; color: #194e3b; font: inherit; cursor: pointer; }

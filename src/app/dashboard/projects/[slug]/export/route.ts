@@ -1,3 +1,4 @@
+import { hasAdminAccess } from "../../../../../lib/admin";
 import { createWriteStream } from "node:fs";
 import { mkdtemp, open, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -18,7 +19,7 @@ async function writeArchive(slug: string, destination: string, signal: AbortSign
     await connection.beginTransaction();
     // Hold the project read lock until every file is archived, independently of download speed.
     const [projects] = await connection.execute<RowDataPacket[]>(
-      "SELECT id FROM projects WHERE slug = ? FOR SHARE", [slug],
+      "SELECT id FROM projects WHERE slug = ? LOCK IN SHARE MODE", [slug],
     );
     if (!projects.length) throw new AssetError(404, "Project tidak ditemukan.");
     const {root, entries} = await readProjectEntries(slug);
@@ -41,7 +42,7 @@ async function writeArchive(slug: string, destination: string, signal: AbortSign
 }
 
 export async function GET(request: Request, ctx: {params: Promise<{slug: string}>}) {
-  if (process.env.NODE_ENV !== "development") return new Response(null, {status: 404});
+  if (!(await hasAdminAccess())) return new Response(null, {status: 401});
   const {slug} = await ctx.params;
   const temp = await mkdtemp(path.join(tmpdir(), "alba-export-"));
   const zipPath = path.join(temp, "project.zip");

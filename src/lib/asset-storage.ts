@@ -1,3 +1,5 @@
+import { hasAdminAccess } from "./admin";
+import { storageRoot } from "./storage-root";
 import path from "node:path";
 import { createHash, randomUUID } from "node:crypto";
 import { lstat, open, rename, unlink } from "node:fs/promises";
@@ -16,7 +18,7 @@ export class AssetError extends Error {
 
 export async function projectDirectory(project: string) {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(project) || project.length > 64) throw new AssetError(400, "Nama project tidak valid.");
-  const directory = path.resolve(process.env.ASSET_STORAGE_ROOT || "storage", project);
+  const directory = path.resolve(storageRoot(), project);
   if (!(await lstat(directory)).isDirectory()) throw new AssetError(404, "Folder project tidak tersedia.");
   return directory;
 }
@@ -55,7 +57,7 @@ async function receive(request: Request, temporary: string) {
 export async function mutateAsset(
   request: Request,
   params: {project: string; filename: string},
-  access: "api-key" | "local-dashboard",
+  access: "api-key" | "dashboard",
 ) {
   let temporary: string | undefined;
   try {
@@ -64,7 +66,7 @@ export async function mutateAsset(
       token = /^Bearer (alba_[a-f0-9]{8}_[A-Za-z0-9_-]{43})$/i.exec(request.headers.get("authorization") || "")?.[1];
       if (!token || !(await checkProjectKey(params.project, token))) throw new AssetError(401, "API key tidak valid untuk project ini.");
     } else {
-      if (process.env.NODE_ENV !== "development" || request.method !== "POST" ||
+      if (!(await hasAdminAccess()) || request.method !== "POST" ||
           request.headers.get("x-alba-dashboard") !== "upload") throw new AssetError(403, "Upload dashboard tidak tersedia.");
     }
     const {directory, target, mime} = await locate(params);

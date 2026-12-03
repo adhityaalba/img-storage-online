@@ -1,10 +1,11 @@
+import { storageRoot } from "../../lib/storage-root";
 import { mkdir, lstat } from "node:fs/promises";
 import path from "node:path";
 
 import type { RowDataPacket } from "mysql2";
 import { db } from "../../lib/db";
 
-const storage = path.resolve(process.env.ASSET_STORAGE_ROOT || "storage");
+
 const reserved = new Set(["api", "dashboard", "storage"]);
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
@@ -28,6 +29,7 @@ export async function createProjectFolder(slug: string) {
   try {
     await connection.beginTransaction();
     await connection.execute("INSERT INTO projects (slug) VALUES (?)", [slug]);
+    const storage = storageRoot();
     await mkdir(storage, { recursive: true });
     const folder = path.join(storage, slug);
     try {

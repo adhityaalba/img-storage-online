@@ -1,10 +1,11 @@
 "use server";
 
+import { requireAdmin } from "../../lib/admin";
 import { revalidatePath } from "next/cache";
 import { createProjectFolder } from "./projects";
 
 export async function addProject(form: FormData) {
-  if (process.env.NODE_ENV !== "development") return { error: "Pengelolaan project tersedia di server development lokal." };
+  await requireAdmin();
   const name = form.get("slug");
   if (typeof name !== "string") return { error: "Isi nama project." };
   const slug = name.trim();

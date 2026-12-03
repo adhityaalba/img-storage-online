@@ -22,10 +22,14 @@ MySQL lokal untuk instalasi ini menggunakan database `imgstorage_dev` di `127.0.
 /opt/homebrew/opt/mysql@8.4/bin/mysqld --defaults-file="$HOME/Library/Application Support/AlbaStorage/mysql.cnf" --daemonize
 ```
 
-Perintah `npm run db:setup` menerapkan skema dan mendaftarkan folder project lama dari `storage/`. Tabel `projects` menyimpan slug unik. Tabel `project_api_keys` berisi label, prefix, hash SHA-256, waktu pembuatan dan pencabutan, serta foreign key ke project. Salinan key baru dienkripsi dengan AES-256-GCM memakai API_KEY_COPY_SECRET (64 karakter hex acak di environment server). Pertahankan nilai ini untuk membaca salinan yang sudah disimpan. Untuk key lama, masukkan nilai asli sekali lewat tombol Salin API key. Pencabutan mempertahankan riwayat key.
+Perintah `npm run db:setup` menerapkan skema dan mendaftarkan folder project lama dari `storage/`. Tabel `projects` menyimpan slug unik. Tabel `project_api_keys` berisi label, prefix, hash SHA-256, waktu pembuatan dan pencabutan, serta foreign key ke project. Salinan API key dienkripsi dengan AES-256-GCM. Aplikasi membuat kunci enkripsi dan kunci sesi otomatis di `storage/.alba-private/`. Sertakan direktori privat ini dalam backup bersama database dan aset. Instalasi lama yang sudah memakai `API_KEY_COPY_SECRET` harus mempertahankan nilainya untuk membaca salinan lama. Instalasi baru cukup memakai variabel MySQL.
 
-Untuk memeriksa key, panggil `GET /api/v1/projects/{slug}` dengan header `Authorization: Bearer <api-key>`. Respons sukses mengembalikan slug project.
+Untuk memeriksa key, panggil `GET /api/v1/projects/{slug}` dengan header `Authorization: Bearer <api-key>`.
 
 ## Hostinger
 
-Pilih Aplikasi Web Node.js, preset Next.js, Node.js 24, npm, dan root repository. Gunakan `main` untuk deployment produksi dan `develop` untuk pengembangan lokal. Dashboard pengelolaan key saat ini berjalan dalam mode development. API aset melayani GET publik serta POST, PUT, DELETE dengan bearer key di /{project}/{file}. Untuk deployment, atur ASSET_STORAGE_ROOT ke direktori persisten di luar folder build. Halaman detail project lokal menampilkan daftar aset, upload, dan export ZIP berisi folder project. Akses admin produksi masih dalam rancangan.
+Pilih Aplikasi Web Node.js, preset Next.js, Node.js 24, npm, dan root repository. Deploy dari `main`. Atur DB_HOST, DB_PORT, DB_NAME, DB_USER, dan DB_PASSWORD. User database perlu izin membuat tabel untuk inisialisasi skema saat admin membuka dashboard.
+
+Buka `/dashboard` untuk login dan mengelola project, API key, upload, dan ekspor ZIP. Kredensial admin ditetapkan di kode. Siapa pun yang mengetahuinya memiliki akses pengelolaan seluruh project. Aset tersedia melalui GET publik. POST, PUT, dan DELETE pada URL aset memerlukan bearer key milik project.
+
+Di produksi direktori aset default adalah `~/domains/img.adhityaalba.com/storage`. Untuk instalasi yang sudah menyimpan aset di direktori lain, set `ASSET_STORAGE_ROOT` ke path absolut direktori persisten tersebut sebelum deploy. Proses Node.js memerlukan akses baca dan tulis di sana.

@@ -1,4 +1,5 @@
-import { readFile, readdir } from "node:fs/promises";
+import { readdir } from "node:fs/promises";
+import { applySchema } from "../database/schema.mjs";
 import mysql from "mysql2/promise";
 
 const { DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD } = process.env;
@@ -8,10 +9,7 @@ const connection = await mysql.createConnection({
     host: DB_HOST, port: Number(DB_PORT || 3306), database: DB_NAME, user: DB_USER, password: DB_PASSWORD,
 });
 try {
-  for (const migration of ["001_projects_and_keys.sql", "002_key_copies.sql"]) {
-    const sql = await readFile(new URL(`../database/${migration}`, import.meta.url), "utf8");
-    for (const query of sql.split(";").filter(s => s.trim())) await connection.query(query);
-  }
+  await applySchema(connection);
   let entries;
   try {
     entries = await readdir(process.env.ASSET_STORAGE_ROOT || "storage", {withFileTypes: true});
